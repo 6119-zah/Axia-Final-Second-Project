@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GamyLearn || Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- <h1>Welcome to your dashboard!</h1>
+  <p id="welcomeMessage"></p> -->
+
+    <!-- Dashboard -->
+    <main class="dashboard">
+      <!-- sidebar -->
+      <div class="sidebar flex-c">
+        <!-- brand -->
+        <div class="brand flex">
+          <span class="uil">
+            <ion-icon name="game-controller"></ion-icon>
+          </span>
+
+          <p>GamyLearn</p>
+        </div>
+        <!-- user -->
+        <div class="user flex-c">
+          <img src="black dp for girls.jpg" alt="user" />
+          <p class="name" id="">Faaizah</p>
+          <a href="#" class="edit-btn">Edit</a>
+        </div>
+        <!-- side menu -->
+        <div class="side-menu flex-c flex-sb">
+          <!-- menu items -->
+          <div class="menu-items flex-c">
+            <div class="item flex" id="dashboard">
+              <span class="uil"><ion-icon name="apps"></ion-icon></span>
+              <p>Dashboard</p>
+            </div>
+
+            <div class="item flex" id="courses">
+              <span class="uil"><ion-icon name="clipboard"></ion-icon></span>
+              <p>Courses</p>
+            </div>
+
+            <div class="item flex" id="assignments">
+              <span class="uil"><ion-icon name="newspaper"></ion-icon></span>
+              <p>Assignments</p>
+            </div>
+
+            <div class="item flex" id="profile">
+              <span class="uil"><ion-icon name="person"></ion-icon></span>
+              <p>Profile</p>
+            </div>
+          </div>
+        </div>
+        <!-- change theme-->
+        <div class="theme flex flex-sb">
+          <p class="light">Light</p>
+          <div class="theme-btn flex w-100">
+            <span class="uil"><ion-icon name="sunny"></ion-icon></span>
+            <span class="uil dark-btn"><ion-icon name="moon"></ion-icon></span>
+          </div>
+          <p class="dark">Dark</p>
+        </div>
+      </div>
+      <!-- End sidebar -->
+
+      <!-- main content -->
+    
+      <div class="main-content">
+        <div class="welcome-message">
+          <h1>Welcome to your dashboard</h1>
+          <p id="welcomeMessage"></p>
+        </div>
+        <!-- Top Bar -->
+         <div class="topbar flex flex-sb">
+          <div class="bar flex flex-sb">
+            <input type="text" class="search" placeholder="Search something"/>
+            <a href="#" class="btn">Start Learning</a>
+            <div class="notification flex">
+              <span class="uil">
+              <ion-icon name="notifications"></ion-icon>
+            </span>
+            </div>
+          </div>
+         </div>
+        <!-- End Top Bar -->
+          <div id="profile-container" class="profile-card"></div>
+            <div class="dashboard-home" id="dashboard-home">
+              <div class="dash-box">
+               <span class="uil">
+                <ion-icon name="laptop-outline"></ion-icon>
+               </span>
+               <h2>Completed Courses</h2>
+               <p class="dash-value">
+                ---
+               </p>
+              </div>
+              <div class="dash-box">
+                <span class="uil">
+                <ion-icon name="game-controller-outline"></ion-icon>
+               </span>
+              <h2>Understood Concepts</h2>
+               <p class="dash-value">
+                ---
+               </p>
+              </div>
+              <div class="dash-box">
+                   <span class="uil">
+                <ion-icon name="bar-chart-outline"></ion-icon>
+               </span>
+              <h2>Progress</h2>
+               <p class="dash-value">
+                ---
+               </p>
+              </div>
+                <div class="dash-box">
+                   <span class="uil">
+                <ion-icon name="card-outline"></ion-icon>
+               </span>
+              <h2>Pending Assignments</h2>
+               <p class="dash-value">
+                ---
+               </p>
+              </div>
+            </div>
+
+            <div class="courses-page"></div>
+            
+      </div>
+      <!-- End main content -->
+    </main>
+    <!-- End Dashboard -->
+
+    <script>
+      // Get username from localStorage and display it
+      const loggedInEmail = localStorage.getItem("loggedInUser");
+      if (loggedInEmail) {
+        let userData = JSON.parse(localStorage.getItem(loggedInEmail));
+        document.getElementById("welcomeMessage").textContent = `Hello, ${userData.username}.`;
+
+         userData = JSON.parse(localStorage.getItem(loggedInEmail));
+        document.getElementsByClassName("name").textContent = `${userData.username}`;
+         
+         
+       userData = JSON.parse(localStorage.getItem(loggedInEmail));
+
+        document.getElementById("profile").addEventListener("click", () =>{
+          const container = document.getElementById("profile-container");
+          container.innerHTML = `
+          <div class="profile-page">
+            <div class="profile-name">
+              <span class="uil">
+                <ion-icon name="person"></ion-icon>
+              </span>
+              <h2 class="username">${userData.username}</h2>
+            </div>
+            <div class="profile-box">
+              <div class="profile-progress">
+                <h4> Courses</h4>
+                <p> Number of Completed Courses: 0 </p>
+              </div>
+              <div class="profile-progress">
+                <h4> Games </h4>
+                <p> Number of Games Created: 0 </p>
+              </div>
+              <div class="profile-progress">
+                <h4> Assignments </h4>
+                <p> Number of Assignments Done: 0 </p>
+              </div>
+            </div>
+          </div>
+       `;
+
+       document.getElementById("profile").classList.add("active")
+        document.getElementById('dashboard').classList.remove("active");
+        document.getElementById('dashboard-home').style.display="none";
+        document.getElementById('profile-container').style.display="flex"; 
+        });
+        const dashboard =  document.getElementById('dashboard');
+        const profile = document.getElementById("profile");
+        const dashboardHome = document.getElementById('dashboard-home');
+        const profileContainer = document.getElementById('profile-container');
+          dashboard.classList.add("active");
+
+          dashboard.addEventListener('click',  () => {
+          profile.classList.remove("active");
+          document.getElementById('profile-container').style.display="none";
+          document.getElementById('dashboard-home').style.display="flex";
+          dashboard.classList.add("active");
+          
+
+          const courses = document.getElementById("courses");
+
+          courses.addEventListener("click", () => {
+
+          courses.classList.add("active");
+          profile.classList.remove("active");
+          dashboard.classList.remove("active");
+          profileContainer.style.display="none";
+          dashboardHome.style.display="none";
+
+          const  coursespage = document.getElementsByClassName("courses-page");
+          
+          coursespage.style.display="flex";
+          coursespage.innerHTML = `
+             <div class="dash-box">
+              <span class="uil">  
+                <ion-icon name="game-controller-outline"></ion-icon>
+              </span>
+             </div>
+             <div class="dash-box">
+               <span class="uil">  
+                <ion-icon name="game-controller-outline"></ion-icon>
+              </span>
+             </div>
+             <div class="dash-box">
+               <span class="uil">  
+                <ion-icon name="game-controller-outline"></ion-icon>
+              </span>
+             </div>
+             <div class="dash-box">
+               <span class="uil">  
+                <ion-icon name="game-controller-outline"></ion-icon>
+              </span>
+             </div>
+             <div class="dash-box">
+               <span class="uil">  
+                <ion-icon name="game-controller-outline"></ion-icon>
+              </span>
+             </div>
+          `;
+          
+          });
+        });
+
+
+       fetch('https://jsonplaceholder.typicode.com/todos')
+      .then((res) => {
+        return res.json();
+      })
+      .then((data) => {
+        console.log(data);
+        
+      })
+      .catch((error)=> {
+        console.log("Error fetching assignments")
+        document.getElementById("profile-container").innerHTML = `An Error Occured`
+      });
+    
+      }
+      // https://fakestoreapi.com/products
+          // https://jsonplaceholder.typicode.com/todos
+    </script>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>
