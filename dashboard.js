@@ -187,6 +187,14 @@
              </div>
          `;
        });
+
+    const lightTheme = document.getElementById("lightTheme");
+    const darkTheme = document.getElementById("darkTheme");
+    const maindash = document.querySelector(".dashboard-js");
+
+    // lightTheme.addEventListener("click", () =>{
+    //    maindash.classList.add("light-theme");
+    // })
        fetch('https://jsonplaceholder.typicode.com/todos')
       .then((res) => {
         return res.json();

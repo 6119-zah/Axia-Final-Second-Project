@@ -215,7 +215,7 @@ main{
 }
 @media (max-width:600px){
   .login-page-display,.signup-page-display,.forgot-password-display{
-    padding:5px;
+    padding:20px;
     width:250px;
   }
 }
@@ -438,10 +438,12 @@ main{
   width:100%;
 }
 .first-page-right-section{
-  margin-left:-30px;
+  width:100%;
+}
+.game-pad-img{
+  margin-left:-50px;
 }
 }
-
 /* section 2 */
 .page-2{
 background-image:linear-gradient(to bottom left, rgb(2, 57, 57) 10%, #150808 100%);
