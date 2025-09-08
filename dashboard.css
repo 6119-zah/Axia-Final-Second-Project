@@ -174,7 +174,7 @@ body{
   flex-direction:column;
   border-right: none;
   border-bottom: 1px solid #9DC183;
-  margin-left:100px;
+  margin-left:25%;
 }
 .side-bar .item{
   display:flex;
@@ -191,7 +191,7 @@ body{
   display:flex;
   flex-direction: row;
   gap:10px;
-  /* margin-left:200px; */
+  margin-left:0px;
   /* margin:5px; */
 }
 .brand{
@@ -241,6 +241,11 @@ body{
   font-size:16px;
   border-radius:12px;
   color:#495d27;
+  transition: .3s ease;
+}
+.btn:hover{
+   background:#495d27;
+   color:#F8F7F4;
 }
 .notification{
   padding: 10px 12px;
@@ -251,6 +256,11 @@ body{
 .notification .uil{
   color:#495d27;
   /* font-size:20px; */
+}
+@media(max-width:600px){
+  .topbar{
+    flex-direction: column;
+  }
 }
 .welcome-message{
   display:flex;
