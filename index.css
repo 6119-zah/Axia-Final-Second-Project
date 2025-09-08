@@ -431,6 +431,9 @@ main{
 .first-page-left-section{
   width:100%;
 }
+.first-page-right-section{
+  margin-left:-30px;
+}
 }
 
 /* section 2 */

@@ -131,133 +131,14 @@
               </div>
             </div>
 
-            <div class="courses-page"></div>
-            
+            <div class="courses-page" id="coursespage"></div>
+            <div class="assignments-page" id="assignmentspage"></div>
       </div>
       <!-- End main content -->
     </main>
     <!-- End Dashboard -->
 
-    <script>
-      // Get username from localStorage and display it
-      const loggedInEmail = localStorage.getItem("loggedInUser");
-      if (loggedInEmail) {
-        let userData = JSON.parse(localStorage.getItem(loggedInEmail));
-        document.getElementById("welcomeMessage").textContent = `Hello, ${userData.username}.`;
-
-         userData = JSON.parse(localStorage.getItem(loggedInEmail));
-        document.getElementsByClassName("name").textContent = `${userData.username}`;
-         
-         
-       userData = JSON.parse(localStorage.getItem(loggedInEmail));
-
-        document.getElementById("profile").addEventListener("click", () =>{
-          const container = document.getElementById("profile-container");
-          container.innerHTML = `
-          <div class="profile-page">
-            <div class="profile-name">
-              <span class="uil">
-                <ion-icon name="person"></ion-icon>
-              </span>
-              <h2 class="username">${userData.username}</h2>
-            </div>
-            <div class="profile-box">
-              <div class="profile-progress">
-                <h4> Courses</h4>
-                <p> Number of Completed Courses: 0 </p>
-              </div>
-              <div class="profile-progress">
-                <h4> Games </h4>
-                <p> Number of Games Created: 0 </p>
-              </div>
-              <div class="profile-progress">
-                <h4> Assignments </h4>
-                <p> Number of Assignments Done: 0 </p>
-              </div>
-            </div>
-          </div>
-       `;
-
-       document.getElementById("profile").classList.add("active")
-        document.getElementById('dashboard').classList.remove("active");
-        document.getElementById('dashboard-home').style.display="none";
-        document.getElementById('profile-container').style.display="flex"; 
-        });
-        const dashboard =  document.getElementById('dashboard');
-        const profile = document.getElementById("profile");
-        const dashboardHome = document.getElementById('dashboard-home');
-        const profileContainer = document.getElementById('profile-container');
-          dashboard.classList.add("active");
-
-          dashboard.addEventListener('click',  () => {
-          profile.classList.remove("active");
-          document.getElementById('profile-container').style.display="none";
-          document.getElementById('dashboard-home').style.display="flex";
-          dashboard.classList.add("active");
-          
-
-          const courses = document.getElementById("courses");
-
-          courses.addEventListener("click", () => {
-
-          courses.classList.add("active");
-          profile.classList.remove("active");
-          dashboard.classList.remove("active");
-          profileContainer.style.display="none";
-          dashboardHome.style.display="none";
-
-          const  coursespage = document.getElementsByClassName("courses-page");
-          
-          coursespage.style.display="flex";
-          coursespage.innerHTML = `
-             <div class="dash-box">
-              <span class="uil">  
-                <ion-icon name="game-controller-outline"></ion-icon>
-              </span>
-             </div>
-             <div class="dash-box">
-               <span class="uil">  
-                <ion-icon name="game-controller-outline"></ion-icon>
-              </span>
-             </div>
-             <div class="dash-box">
-               <span class="uil">  
-                <ion-icon name="game-controller-outline"></ion-icon>
-              </span>
-             </div>
-             <div class="dash-box">
-               <span class="uil">  
-                <ion-icon name="game-controller-outline"></ion-icon>
-              </span>
-             </div>
-             <div class="dash-box">
-               <span class="uil">  
-                <ion-icon name="game-controller-outline"></ion-icon>
-              </span>
-             </div>
-          `;
-          
-          });
-        });
-
-
-       fetch('https://jsonplaceholder.typicode.com/todos')
-      .then((res) => {
-        return res.json();
-      })
-      .then((data) => {
-        console.log(data);
-        
-      })
-      .catch((error)=> {
-        console.log("Error fetching assignments")
-        document.getElementById("profile-container").innerHTML = `An Error Occured`
-      });
-    
-      }
-      // https://fakestoreapi.com/products
-          // https://jsonplaceholder.typicode.com/todos
-    </script>
+    <script src="dashboard.js"></script>
     <script
       type="module"
       src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"

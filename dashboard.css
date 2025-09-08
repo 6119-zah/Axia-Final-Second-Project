@@ -52,7 +52,7 @@ body{
 .dashboard{
   background-image: linear-gradient(70deg, rgb(2, 57, 57) 30%, #150808 100%); 
   display:flex;
-  max-width: 1250px;
+  /* max-width: 1250px; */
   min-height: 700px;
   margin: 30px auto;
   border-radius: 28px;
@@ -60,6 +60,11 @@ body{
   overflow-x: hidden;
   transition: 0.4s;
   color:#F8F7F4;
+}
+@media (max-width:600px){
+  .dashboard{
+    flex-direction:column;
+  }
 }
 .flex{
   display:flex;
@@ -276,4 +281,11 @@ body{
 .dash-box .uil{
   font-size:30px;
   color:#495d27;
+}
+.courses-page,.assignments-page{
+  display:flex;
+  flex-wrap:wrap;
+  flex-direction:row;
+  gap:30px;
+  margin:30px;
 }
