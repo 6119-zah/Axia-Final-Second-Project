@@ -213,6 +213,12 @@ main{
   z-index: 1000;
   display:none;
 }
+@media (max-width:600px){
+  .login-page-display,.signup-page-display,.forgot-password-display{
+    padding:5px;
+    width:250px;
+  }
+}
 .login-page-display.display{
   display:flex;
 }
@@ -515,7 +521,7 @@ footer div{
     background-image:linear-gradient(to top left, rgb(2, 57, 57) 10%, #150808 100%);
     box-shadow:-20px 20px 20px rgb(1, 32, 32);
     padding:20px;
- 
+    justify-content: start;
     display:flex;
     flex-direction:column;
 }
@@ -524,6 +530,7 @@ footer h1{
 }
 footer ul{
   list-style: none;
+  justify-content: start;
   align-items: flex-start;
 }
 @media(max-width:768px){
